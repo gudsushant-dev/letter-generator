@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Letter Generator</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f2f2f2; margin:0; padding:20px; }
+    .container { max-width:700px; margin:auto; background:white; padding:20px; border-radius:12px; box-shadow:0 0 10px rgba(0,0,0,0.1); }
+    h1 { text-align:center; }
+    label { font-weight:bold; margin-top:10px; display:block; }
+    input { width:100%; padding:10px; border:1px solid #ccc; border-radius:8px; margin-top:5px; }
+    button { width:100%; padding:12px; margin-top:15px; border:none; border-radius:8px; background:#000; color:white; font-size:16px; cursor:pointer; }
+    button:hover { background:#444; }
+    #output { white-space:pre-wrap; background:#fafafa; padding:15px; border-radius:8px; margin-top:20px; border:1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Letter Generator</h1>
+
+    <label>नाम</label>
+    <input type="text" id="name" placeholder="Sushant Gupta" />
+
+    <label>विद्यालय का नाम</label>
+    <input type="text" id="school" placeholder="प्राथमिक विद्यालय भागू का पूरा" />
+
+    <label>EHRMS ID</label>
+    <input type="text" id="ehrms" placeholder="355502" />
+
+    <label>अवकाश क्रमांक</label>
+    <input type="text" id="refNo" placeholder="37598024" />
+
+    <label>अवकाश प्रारम्भ तिथि</label>
+    <input type="date" id="leaveStart" />
+
+    <label>अवकाश अन्त तिथि</label>
+    <input type="date" id="leaveEnd" />
+
+    <label>जॉइनिंग तिथि</label>
+    <input type="date" id="joinDate" />
+
+    <button onclick="generateLetter()">Generate Letter</button>
+
+    <div id="output"></div>
+  </div>
+
+  <script>
+    function formatDate(d) {
+      const date = new Date(d);
+      const dd = String(date.getDate()).padStart(2, '0');
+      const mm = String(date.getMonth() + 1).padStart(2, '0');
+      const yyyy = date.getFullYear();
+      return `${dd}/${mm}/${yyyy}`;
+    }
+
+    function generateLetter() {
+      const name = document.getElementById('name').value;
+      const school = document.getElementById('school').value;
+      const ehrms = document.getElementById('ehrms').value;
+      const refNo = document.getElementById('refNo').value;
+      const leaveStart = document.getElementById('leaveStart').value;
+      const leaveEnd = document.getElementById('leaveEnd').value;
+      const joinDate = document.getElementById('joinDate').value;
+
+      if (!leaveStart || !leaveEnd || !joinDate) {
+        alert("कृपया सभी तिथियाँ भरें");
+        return;
+      }
+
+      const start = new Date(leaveStart);
+      const end = new Date(leaveEnd);
+      const diffDays = Math.floor((end - start) / (1000*60*60*24)) + 1;
+
+      const letter = `सेवा में,
+खण्ड शिक्षा अधिकारी,
+वि० ख० व जनपद कौशाम्बी |
+
+विषय –  ${diffDays} दिन के चिकित्सा अवकाश के उपरान्त जॉइनिंग के सम्बन्ध में |
+
+महोदय,
+
+सविनय निवेदन है कि प्रार्थी ${name} स०अ० ${school}, वि० ख० व जनपद कौशाम्बी की अचानक तबीयत खराब हो जाने के कारण दिनांक ${formatDate(leaveStart)} से ${formatDate(leaveEnd)} तक कुल ${diffDays} दिन का चिकित्सा अवकाश लेना पड़ा जिसका क्रमांक ${refNo} है। आज दिनांक ${formatDate(joinDate)} को प्रार्थी विद्यालय में समयानुसार उपस्थित हुआ।
+
+अतः महोदय जी से निवेदन है कि प्रार्थी के जॉइनिंग अनुरोध को स्वीकार करने की कृपा करें।
+
+धन्यवाद।
+
+दिनांक – ${formatDate(joinDate)}
+
+प्रार्थी,
+${name}
+(स०अ०) ${school}
+EHRMS ID: ${ehrms}`;
+
+      document.getElementById('output').innerText = letter;
+    }
+  </script>
+</body>
+</html>
